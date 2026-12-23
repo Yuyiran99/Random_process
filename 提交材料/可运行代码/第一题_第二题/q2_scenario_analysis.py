@@ -8,17 +8,20 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-ROOT = Path(r"D:\5th semester\随机过程\final")
-EXP = ROOT / "Wanxiang" / "packages" / "energy-expert"
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+EXP = ROOT / "packages" / "energy-expert"
+if not EXP.exists():
+    EXP = ROOT / "Wanxiang" / "packages" / "energy-expert"
 sys.path.insert(0, str(EXP))
 sys.path.insert(0, str(EXP / "examples"))
 from pvod_split_pipeline import load_station
 
-OUT = ROOT / "实验结果" / "q2_analysis"
-FIG = ROOT / "实验结果" / "figures"
+OUT = HERE / "结果"
+FIG = OUT
 OUT.mkdir(parents=True, exist_ok=True); FIG.mkdir(parents=True, exist_ok=True)
 
-run_dir = ROOT / "实验结果" / "q2_run"
+run_dir = OUT / "q2_run"
 fc = pd.read_csv(run_dir / "test_comparison_forecasts.csv", parse_dates=["ds", "origin"])
 methods = [m for m in fc.model.unique() if "Ensemble" not in m]
 print("methods:", methods)

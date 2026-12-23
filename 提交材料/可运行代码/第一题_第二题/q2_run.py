@@ -5,8 +5,11 @@ Run with the energy-expert venv python (PYTHONPATH includes the package dir).
 import sys
 from pathlib import Path
 
-ROOT = Path(r"D:\5th semester\随机过程\final")
-EXP = ROOT / "Wanxiang" / "packages" / "energy-expert"
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+EXP = ROOT / "packages" / "energy-expert"
+if not EXP.exists():
+    EXP = ROOT / "Wanxiang" / "packages" / "energy-expert"
 sys.path.insert(0, str(EXP))
 sys.path.insert(0, str(EXP / "examples"))
 
@@ -41,7 +44,9 @@ for name in MODEL_NAMES:
 result = train_validation_test(
     data, models, h=96, step_size=96, seasonality=96, top_k=len(models),
 )
-out = save_pipeline_result(result, str(ROOT / "实验结果" / "q2_run"))
+RES = HERE / "结果"
+(RES / "q2_run").mkdir(parents=True, exist_ok=True)
+out = save_pipeline_result(result, str(RES / "q2_run"))
 print("Boundaries:", result.boundaries)
 print("Inner windows:", result.inner_n_windows)
 print("=== Validation leaderboard ===")

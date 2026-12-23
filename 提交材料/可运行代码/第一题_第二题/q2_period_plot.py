@@ -8,13 +8,18 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-ROOT = Path(r"D:\5th semester\随机过程\final")
-EXP = ROOT / "Wanxiang" / "packages" / "energy-expert"
-FIG = ROOT / "实验结果" / "figures"
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+EXP = ROOT / "packages" / "energy-expert"
+if not EXP.exists():
+    EXP = ROOT / "Wanxiang" / "packages" / "energy-expert"
+RES = HERE / "结果"
+FIG = RES
+RES.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(EXP)); sys.path.insert(0, str(EXP / "examples"))
 from pvod_split_pipeline import load_station
 
-fc = pd.read_csv(ROOT / "实验结果" / "q2_run" / "test_comparison_forecasts.csv", parse_dates=["ds", "origin"])
+fc = pd.read_csv(RES / "q2_run" / "test_comparison_forecasts.csv", parse_dates=["ds", "origin"])
 origins = [pd.Timestamp(f"2019-06-0{d} 17:30:00") for d in (3, 4, 5, 6)]
 methods = ["AutoRidge", "SeasonalNaive", "AutoLGBM", "AutoXGBoost"]
 colors = {"SeasonalNaive": "#e07b39", "AutoRidge": "#1f77b4", "AutoLGBM": "#2ca02c", "AutoXGBoost": "#9467bd"}

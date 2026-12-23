@@ -4,16 +4,17 @@ from pathlib import Path
 import sys, importlib.util
 import numpy as np, pandas as pd
 
-ROOT = Path(r"D:\5th semester\随机过程\final")
-sys.path.insert(0, str(ROOT / "实验代码" / "q3"))
+HERE = Path(__file__).resolve().parent
+Q3_DIR = HERE.parent
+sys.path.insert(0, str(HERE))
 from q3_lab import load_train, official_split, make_block_cases, score
 
-SOL_DIR = ROOT / "提交材料" / "可运行代码" / "第三题"
+SOL_DIR = Q3_DIR
 spec = importlib.util.spec_from_file_location("sol_mod", SOL_DIR / "solution.py")
 sol = importlib.util.module_from_spec(spec); spec.loader.exec_module(sol)
 
 tr = load_train()
-out_dir = ROOT / "实验结果" / "q3_analysis"
+out_dir = Q3_DIR / "结果"
 out_dir.mkdir(parents=True, exist_ok=True)
 
 

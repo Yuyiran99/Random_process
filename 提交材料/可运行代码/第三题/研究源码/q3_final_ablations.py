@@ -4,13 +4,14 @@ import sys, importlib.util
 from pathlib import Path
 import numpy as np, pandas as pd
 
-ROOT = Path(r"D:\5th semester\随机过程\final")
-sys.path.insert(0, str(ROOT / "实验代码" / "q3"))
+HERE = Path(__file__).resolve().parent
+Q3_DIR = HERE.parent
+sys.path.insert(0, str(HERE))
 from q3_lab import load_train, official_split, make_block_cases, score
 from q3_pipeline_v3 import Q3Struct
 from q3_pipeline_v2 import Q3Model2
 
-spec = importlib.util.spec_from_file_location("sol_mod", ROOT / "提交材料" / "可运行代码" / "第三题" / "solution.py")
+spec = importlib.util.spec_from_file_location("sol_mod", Q3_DIR / "solution.py")
 sol = importlib.util.module_from_spec(spec); spec.loader.exec_module(sol)
 
 tr = load_train()
@@ -94,4 +95,6 @@ for label, maker in [
 
 out = pd.DataFrame(rows, columns=["variant", "official", "folds_mean"])
 out["delta_official"] = out.official - out.official.iloc[0]
-out.to_csv(ROOT / "实验结果" / "q3_analysis" / "q3_ablations.csv", index=False)
+OUT = Q3_DIR / "结果"
+OUT.mkdir(parents=True, exist_ok=True)
+out.to_csv(OUT / "q3_ablations.csv", index=False)

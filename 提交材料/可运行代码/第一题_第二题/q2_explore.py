@@ -4,8 +4,13 @@ from pathlib import Path
 import sys
 import numpy as np, pandas as pd
 
-ROOT = Path(r"D:\5th semester\随机过程\final")
-EXP = ROOT / "Wanxiang" / "packages" / "energy-expert"
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+EXP = ROOT / "packages" / "energy-expert"
+if not EXP.exists():
+    EXP = ROOT / "Wanxiang" / "packages" / "energy-expert"
+RES = HERE / "结果"
+RES.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(EXP))
 sys.path.insert(0, str(EXP / "examples"))
 from pvod_split_pipeline import load_station
@@ -35,7 +40,7 @@ d["month"] = d.date.dt.month
 print(d.groupby("month")[["y_sum", "lmd_max", "nwp_max", "lmd_cv", "bias"]].mean().round(2).to_string())
 print("\nlmd_cv quantiles:", np.round(d.lmd_cv.quantile([0, .1, .25, .5, .75, .9, 1]).to_numpy(), 3))
 print("bias quantiles:", np.round(d.bias.quantile([0, .1, .25, .5, .75, .9, 1]).to_numpy(), 3))
-d.to_csv(ROOT / "实验结果" / "q2_daily_pvod.csv", index=False)
+d.to_csv(RES / "q2_daily_pvod.csv", index=False)
 
 # test origins from q1 outputs
 q1 = EXP / "outputs" / "pvod_models" / "test_comparison_forecasts.csv"
@@ -60,4 +65,4 @@ w = pd.DataFrame(rows)
 print("\ntest window weather stats:\n", w.describe().round(3).to_string())
 print("\nper origin:")
 print(w.round(2).to_string(index=False))
-w.to_csv(ROOT / "实验结果" / "q2_test_window_weather.csv", index=False)
+w.to_csv(RES / "q2_test_window_weather.csv", index=False)

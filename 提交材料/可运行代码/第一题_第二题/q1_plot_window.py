@@ -7,9 +7,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-ROOT = Path(r"D:\5th semester\随机过程\final")
-EXP = ROOT / "Wanxiang" / "packages" / "energy-expert"
-OUT = ROOT / "实验结果" / "figures"
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+EXP = ROOT / "packages" / "energy-expert"
+if not EXP.exists():
+    EXP = ROOT / "Wanxiang" / "packages" / "energy-expert"
+OUT = HERE / "结果"
 OUT.mkdir(parents=True, exist_ok=True)
 
 fc = pd.read_csv(EXP / "outputs" / "pvod_models" / "test_comparison_forecasts.csv",

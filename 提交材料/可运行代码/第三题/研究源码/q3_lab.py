@@ -4,8 +4,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(r"D:\5th semester\随机过程\final")
-DATA = ROOT / "Wanxiang_PV_Student" / "train.csv"
+HERE = Path(__file__).resolve().parent
+Q3_DIR = HERE.parent
+DATA = Q3_DIR / "train.csv"
 CAP = {"A": 8.0, "B": 15.0, "C": 25.0}
 
 
